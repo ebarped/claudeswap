@@ -1,0 +1,10 @@
+description: Go development with LSP
+plugins:
+  - gopls-lsp@claude-plugins-official
+  - claude-hud@claude-hud
+model: opus
+settings:
+  permissions:
+    allow:
+      - "Bash(go test:*)"
+      - "Bash(go build:*)"

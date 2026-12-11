@@ -1,0 +1,9 @@
+description: Video editing with ffmpeg
+plugins:
+  - video-skills@local
+skills:
+  - ffmpeg-recipes
+mcpServers:
+  ffmpeg:
+    command: ffmpeg-mcp
+    args: ["--stdio"]
