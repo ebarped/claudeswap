@@ -79,5 +79,24 @@ style = "bold #d97757"
 }
 ```
 
-If you already use a statusline (e.g. claude-hud), add `CLAUDE_PROFILE` to its command instead of
-replacing it. You can also put it in the `settings:` block of a specific profile.
+If you already use a statusline, add `CLAUDE_PROFILE` to its command instead of replacing it.
+You can also put it in the `settings:` block of a specific profile.
+
+### claude-hud
+
+claude-hud shows the output of `--extra-cmd` on its first line. That option only works with
+`CLAUDE_HUD_ALLOW_EXTRA_CMD=1` in the HUD's environment. Keep your current `node … statusline.mjs`
+command and wrap it like this in `~/.claude/settings.json`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "CLAUDE_HUD_ALLOW_EXTRA_CMD=1 '/path/to/node' '/home/you/.claude/plugins/claude-hud/statusline.mjs' --extra-cmd 'printf %s \"${CLAUDE_PROFILE:+🤖 $CLAUDE_PROFILE}\"'"
+  }
+}
+```
+
+Result: `[Opus] │ claudeswap git:(main) │ 🤖 dev`. Without a profile nothing is added. Use absolute
+paths (copy them from your current command): `~` is not expanded inside quotes. Running `/hud`
+setup again may rewrite the command; add the wrapper back if the profile disappears.
